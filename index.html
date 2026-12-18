@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LitheTab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar"><button id="settingsToggle" class="icon-button" aria-label="開啟設定">⚙</button></header>
+    <section class="hero" id="hero" aria-label="時間與搜尋">
+      <div id="clock" class="clock"></div>
+      <div id="date" class="date"></div>
+      <form id="searchForm" class="search"><input id="searchInput" type="search" placeholder="搜尋網路" aria-label="搜尋網路"><select id="engine" aria-label="搜尋引擎"><option value="google">Google</option><option value="bing">Bing</option><option value="duckduckgo">DuckDuckGo</option></select><button aria-label="搜尋">⌕</button></form>
+    </section>
+    <section class="shortcuts-wrap">
+      <div class="shortcut-toolbar"><div id="categories" class="categories"></div><div><button id="bulkAdd" class="add-button">批次新增連結</button> <button id="addShortcut" class="add-button">+新增連結</button></div></div>
+      <div id="shortcuts" class="shortcuts" aria-label="網站捷徑"></div>
+    </section>
+    <div id="contextMenu" class="context-menu" hidden></div>
+    <dialog id="shortcutDialog" class="editor"><form id="shortcutForm"><h2 id="editorTitle">新增捷徑</h2><label>名稱<input name="name" required maxlength="80"></label><label>網址<input name="url" type="text" required placeholder="www.example.com" inputmode="url"></label><fieldset><legend>分類（可複選）</legend><div id="editCategories" class="category-choices"></div></fieldset><label>自訂 ICON（選填）<input name="iconFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"></label><div class="dialog-actions"><button type="button" id="cancelEdit">取消</button><button type="submit">儲存捷徑</button></div></form></dialog>
+    <dialog id="categoryDialog" class="editor"><form id="categoryForm"><h2>分類管理</h2><label>分類名稱<input name="name" required maxlength="50"></label><div id="categoryList" class="category-list"></div><div class="dialog-actions"><button type="button" id="closeCategories">完成</button><button type="submit">新增分類</button></div></form></dialog>
+    <dialog id="bulkDialog" class="editor bulk-editor"><form id="bulkForm"><h2>批次新增連結</h2><p>每行填寫一個連結。方括號內填網址，空格後填連結名稱，例如</p><pre class="bulk-example">[https://www.google.com] Google
+[https://www.youtube.com/] YouTube</pre><p>可先在其他文件中編輯清單，再一次貼到下方新增多個連結。只有網址時也可用空格或換行分隔。</p><label>連結清單<textarea name="urls" rows="7" required placeholder="[https://www.google.com] Google&#10;[https://www.youtube.com/] YouTube"></textarea></label><label>加入分類<select name="category" multiple size="4"></select></label><div id="bulkPreview" class="bulk-preview"></div><div class="dialog-actions"><button type="button" id="cancelBulk">取消</button><button type="button" id="previewBulk">預覽辨識結果</button><button type="submit">新增辨識到的連結</button></div></form></dialog>
+    <aside id="settings" class="settings" hidden>
+      <h2>快速設定</h2>
+      <label>排列模式<select id="layoutMode"><option value="auto">自動排列</option><option value="manual">手動每列數量</option></select></label>
+      <label>每列數量<input id="columns" type="number" min="1" max="40" value="6"></label>
+      <label>捷徑區域最大寬度<input id="maxWidth" type="range" min="500" max="1600" step="20" value="1000"></label>
+      <label><span>左右內邊界 <output id="sideMarginValue">24 px</output></span><input id="sideMargin" type="range" min="0" max="160" value="24"></label>
+      <label>ICON 大小<input id="iconSize" type="range" min="32" max="96" value="56"></label>
+      <label>水平間距<input id="gapX" type="range" min="8" max="64" value="24"></label>
+      <label>垂直間距<input id="gapY" type="range" min="8" max="64" value="28"></label>
+      <label class="check"><input id="showNames" type="checkbox" checked> 顯示網站名稱</label>
+      <label class="check"><input id="iconTransparent" type="checkbox"> ICON 背板透明</label>
+      <button id="deleteOtherShortcuts" class="danger-button">刪除其他所有捷徑（保留第一個）</button>
+      <button id="manageCategories">管理分類</button>
+      <hr><h3>一般與搜尋</h3>
+      <label class="check"><input id="showClock" type="checkbox"> 顯示時鐘</label><label class="check"><input id="showDate" type="checkbox"> 顯示日期</label><label class="check"><input id="twelveHour" type="checkbox"> 12 小時制</label><label>時鐘樣式<select id="clockStyle"><option value="light">纖細</option><option value="bold">粗體</option><option value="digital">數位鐘</option></select></label><label>時鐘位置<select id="clockPosition"><option value="top">搜尋框上方</option><option value="right">搜尋框右方</option></select></label>
+      <label>搜尋引擎<select id="engineSetting"><option value="google">Google</option><option value="bing">Bing</option><option value="duckduckgo">DuckDuckGo</option></select></label><label class="check"><input id="showSearch" type="checkbox"> 顯示搜尋框</label>
+      <hr><h3>背景</h3><label>背景類型<select id="backgroundType"><option value="color">純色</option><option value="image">圖片</option></select></label><label>背景顏色<input id="backgroundColor" type="color" value="#000000"></label><label>匯入背景圖片<input id="backgroundFiles" type="file" accept="image/*" multiple></label><label>切換方式<select id="backgroundMode"><option value="manual">手動</option><option value="random">隨機</option><option value="timed">定時</option></select></label><label>定時間隔（分鐘）<input id="backgroundInterval" type="number" min="1" max="10080" value="30"></label><label>亮度<input id="brightness" type="range" min="35" max="130" value="100"></label><label>模糊<input id="blur" type="range" min="0" max="12" value="0"></label><label class="check"><input id="backgroundLock" type="checkbox"> 鎖定目前背景</label><div id="backgroundList" class="background-list"></div><div class="button-row"><button id="previousBackground">上一張</button><button id="nextBackground">下一張</button><button id="randomBackground">隨機</button></div>
+      <hr><h3>資料備份</h3><div class="button-row"><button id="exportShortcutsText">匯出捷徑 TXT</button><button id="exportBackup">匯出 JSON 備份</button><button id="importBackup">匯入備份</button><input id="backupFile" type="file" accept="application/json,.json" hidden></div><button id="resetData">還原預設設定</button>
+    </aside>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
+
+

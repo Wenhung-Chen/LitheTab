@@ -1,0 +1,2 @@
+const urls={google:'https://www.google.com/search?q=',bing:'https://www.bing.com/search?q=',duckduckgo:'https://duckduckgo.com/?q='};
+export function initSearch(engine){const form=document.querySelector('#searchForm'),select=document.querySelector('#engine');select.value=engine;select.addEventListener('change',()=>{engine=select.value;});form.addEventListener('submit',e=>{e.preventDefault();const q=document.querySelector('#searchInput').value.trim();if(q)location.href=urls[select.value]+encodeURIComponent(q);});}
